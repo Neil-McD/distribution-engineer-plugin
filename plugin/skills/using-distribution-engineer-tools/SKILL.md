@@ -14,7 +14,7 @@ A tool that changes something outside Distribution Engineer (a post, a video's d
 setting) changes nothing on its first call. It returns exactly what would change, and a code.
 
 A few actions change nothing anyone else can see and act on their first call, with no preview: making a new tracked link
-or a profile's bio link (`links` `create` and `bio`), and saving a draft of the form (`offer` `save_form`). Before one of
+or a profile's bio link (`links` `create` and `bio`), and saving a draft of the form (`offer_save_form`). Before one of
 those, tell the owner what you are about to make.
 
 1. Show the owner that preview, word for word: its own words, never your summary of it.
@@ -48,12 +48,8 @@ owner why, in the tool's words.
   - Start with `scope: first` (one video), so they can check it on YouTube, then `scope: rest`.
   - Use `replace_hosts` only for addresses the owner said to remove.
   - Never write a link, a hashtag or a whole description yourself.
-  - `youtube_descriptions_status` shows progress.
-- **`put_funnel_link`:** only when the owner asks or agrees.
-  - Read `/audience/funnel.md` first, and judge which addresses in descriptions are old offers competing with the one the
-    workspace sells. Pass those as `replace_hosts`, never social profiles, tools a video mentions, or the funnel itself.
-  - Describe the change only in the preview's own words.
-  - `scope: first`, then `scope: rest`, as above. `put_funnel_link_status` shows progress.
+  - For funnel-link sweeps or adding tracked links to existing videos without rewriting summaries/chapters, use `action: "funnel_link"` (with `videos` + tailored plain-word `cta`, or `scope: "first" | "rest"`; `update_existing_cta: true` rewords existing CTAs; `stop_funnel_link` / `restore_funnel_link` control the batch). Read `/audience/funnel.md` and `/assets/watched.md` first — skip `[tracked]`, `[updating now]`, or `[Short]`.
+  - Read `/assets/youtube-updates.md` to check progress.
 
 ## Links and the offer
 
@@ -62,53 +58,70 @@ owner why, in the tool's words.
   - `create` a link for each new place (an event, a guest spot, an email).
   - See `link-placement`.
 - **`offer`:** only on the owner's word. Read `/products/index.md` and its files first.
-  - For the form, read `/products/<key>/application.md` and `bookings.md` first. Save the whole form, changed
-    (`save_form`), then `publish_form` once they've seen it.
-  - `facts`: give only the lists that change, each whole.
+  - `update`: pass flat offer fields (`name`, `description`, `summary`, `funnel_url`, `plans`, or surgical `upsert_plans` / `remove_plans`, plus `offer` to edit or add a specific offer under a product) to update or create the workspace offer.
+  - `facts`: pass whole lists in `facts`, or surgical patches in `facts_add` / `facts_remove` so existing entries stay intact.
+  - `publish_form`: publishes the saved application form draft on the owner's yes.
+  - `set_hours`: read `/products/<key>/bookings.md` first, then set weekly booking hours and optional `notice_minutes` on the owner's yes.
+  - `remove`: removes a product by its exact `product` name on the owner's yes, keeping historical applications, bookings, and revenue records.
+- **`offer_save_form`:** read `/products/<key>/application.md` and `bookings.md` first. Build conditional branching on `choice` questions (`options[].goTo` → a later question ID, an `endings` ID, or `"booking"` with `callMinutes` `15`/`30`/`45`/`60`) and use `endings[].link: { label, url }` to route non-fits or alternate audiences (e.g. a networking group or resource) to another URL. Ask Name and Email *before* branching whenever alternate-path leads should still be captured in Contacts. Save the draft with `offer_save_form` (nothing goes live), show the owner the routing summary, then publish with `offer` (`action: "publish_form"`) on their yes.
 
 ## People
 
-- **`person_notes`:**
-  - `owner_note` saves the owner's exact words. To close an owed CRM follow-up when the owner says they handled it, pass `replaces` set to that owed note's ID (from `/audience/owed.md` or the person's notes) with their short update; wait for their go-ahead.
-  - `improve` writes a reading of the person's own data, citing it. Never record a guess as fact.
-  - Plans for later ("follow up in May") are the setter's follow-ups, not notes.
-- **`instagram_reply`:** reply to an existing Instagram conversation with the owner’s exact approved words. Show the full preview, then use its confirmation only after the owner agrees. Changed words or a new inbound require a fresh preview. Retry the same approved reply to check delivery; do not work around an uncertain send. This starts no DE agent.
-- **`setter`:** only when the owner asks, never on your own judgment.
-  - Show them the full message before `send_draft`.
-  - `hand_back` lets the setter message that person again.
-- **`people_lists`:** name the list and the count to the owner, never ids.
-- **`payment_matches`:** `payment_matches_list` shows the open cases. Tell the owner each case in its own words (why), never
-  its id, and resolve it only with their answer.
-- **`call_attendance`:** `mark` only from the owner's own word ("Sam no-showed"), never from a guess. `call_attendance_read`
-  shows what's recorded.
-- **`campaigns`:** `campaigns_list` and `campaigns_queue` show where things stand. Start a campaign, set a rule or turn a
-  follow-up on or off only on the owner's word. Outcomes are in `/audience/outreach.md`.
+- **`people`:** contact records, notes, duplicate matches, call attendance, lists, and buying horizons (never messages anyone).
+  - `mark_attendance`: record whether someone showed up to a booked call only from the owner's own word ("Sam no-showed"), never from a guess. Read `/audience/call-attendance.md` (with `query` set to the person's id) to see past calls.
+  - `resolve_duplicate`: read `/audience/payment-matches.md` to see open cases. Tell the owner each case in its own words (why), never its id, and resolve it only with their answer.
+  - `owner_note` / `improve_note` / `improve_many_notes` / `review_now`: `owner_note` saves the owner's exact words (to close an owed CRM follow-up, pass `replaces` set to that owed note's id from `/audience/owed.md`). `improve_note` writes a reading of the person's own data, citing it. Plans for later ("follow up in May") are the setter's follow-ups, not notes.
+  - Lists & horizons (`create_list`, `update_list`, `delete_list`, `set_care_rule`, `sort_horizons`, `set_list_horizon`, `hold_list`, `hold_horizon`, `add_to_list`, `remove_from_list`): read `/audience/lists.md` and `/audience/horizons.md` first. Name the list, counts, and people by name to the owner — never ids or internal classifier names.
+- **`setter`:** inbox replies and setter control — only when the owner asks, never on your own judgment.
+  - `instagram_reply` (Connect+): reply to an existing Instagram conversation with the owner’s exact approved words. Show the full preview, then confirm only after the owner agrees. Starts no DE agent.
+  - `mode`, `take_over`, `hand_back`, `send_draft`, `discard_draft` (Setter+): works across Instagram, Facebook Messenger, and Gmail live inbox drafts (`campaigns` handles Play drafts). Show the full message before `send_draft`; `hand_back` lets the setter message that person again. Standing setter coaching rules live in Nexus or Settings; list-specific care rules belong in `people` (`set_care_rule`).
+- **`audience_preview`:** read-only dry-run audience matching (changes nothing).
+  - `kind: "segment"`: evaluate up to 1,000 contacts against plain-English `criteria` (optionally scoped by `source_list` or `horizon`); share the counts and sample reasons, then on the owner's yes save all new matches in one call with `people` (`action: "add_to_list"`, `from: { result, where: { field: "fit", equals: ["new_fit"] } }`).
+  - `kind: "drop"`: preview which contacts match pasted `drop_text` or stored external events (`/audience/events.md`) before starting a Play.
+- **`campaigns`:** read `/audience/campaigns.md` for active plays and lists, `/audience/campaigns/queue.md` (with `query` set to the play name) for drafts, and `/audience/events.md` for active saved external events. `campaigns_ingest_events` saves deduplicated external data (from any feed or drop) for appointment setters (`/audience/events.md`) and Plays without sending messages. Start a Play (`start`), approve samples (`approve_wave`), turn automatic trickle-send on or off (`set_auto_send` after samples are approved — paced 12–25m apart, 8 PM–8 AM quiet hours, quality-checked before every send), cancel a Play (`cancel`), save the business postal address (`set_business_address`), set up or check a custom Setter sending domain (`set_email_domain`, returning DNS records), or toggle a follow-up (`follow_up`) only on the owner's word. Outcomes are in `/audience/outreach.md`.
 
 ## Research
 
-On the CRIS plan. Each call is paid from the workspace's research budget, which is limited each hour.
+`research` is included on Connect, Setter, and CRIS plans (not Free); `op: "web"` is on the CRIS plan. Each call is paid from the workspace's research budget, which is limited each hour.
 
-- **`social`:** the platforms. `search` a topic to find the people and posts on it; `account` to measure one account
-  against its own normal and see its outliers (`mine` is the owner's own YouTube channel); `post` for a post's comments and
-  a video's transcript.
-  - An outlier is a post at least twice that account's normal: compare an account with itself, never with another.
-  - X can't be searched: read an X account or post found elsewhere.
-- **`web_search`:** the web, for what the platforms don't hold.
+- **`research`:**
+  - `op: "search" | "account" | "post"`: the platforms (YouTube, TikTok, Instagram, Reddit, X, LinkedIn). `search` finds people and posts on a topic; `account` measures one account against its own normal and shows its outliers (`mine` is the owner's own YouTube channel; an outlier is >=2x normal); `post` returns comments and video transcripts (or for X, full text, date, and attached image URLs).
+  - **Live X search:** pass `platform: "x"` with `op: "search"` (and optional `handles` / `from_date`) to run real-time X search and get attached high-res image URLs, or `op: "account"` with `from_date` to pull an account's newest posts alongside its outliers.
+  - `op: "web"` (CRIS): searches the web for what the platforms don't hold.
 - When a call is refused for the budget, stop looking things up, and work from what was found.
 - Say what was found and where, with its numbers. Never present a guess as a finding.
 
 ## Uploads
 
-- A workspace may have 4 uploads in progress at once: unfinished, or still being checked and transcribed. Finish what
-  you start; `upload_discard` an upload you won't finish, so it stops holding a place.
-- Keep a file's `request_id` the same only when retrying that same file; a different file needs a new one.
-- A video of 2 minutes or less is a Short on YouTube: it carries no clickable link, title or thumbnail of its own.
+- **`upload`:** brings videos (MP4/MOV) or images (JPEG/PNG/WebP) into the workspace.
+  - `action: "image"` sends a small image (<=3 MB) whole as base64.
+  - `action: "start"` returns signed part URLs for larger files/video, then `action: "finish"` completes the upload from each part's ETag.
+  - A workspace may have 4 uploads in progress at once: unfinished, or still being checked and transcribed. Finish what you start; use `action: "discard"` on an upload you won't finish so it stops holding a place.
+  - Keep a file's `request_id` the same only when retrying that same file; a different file needs a new one.
+  - A video of 2 minutes or less is a Short on YouTube: it carries no clickable link, title or thumbnail of its own.
 
 ## Content and the profile
 
-- **`import_tella_recording`:** only when the owner asks for that recording, to edit it. To read or compare what was said,
-  read `/tella` instead. Say it's importing; it's ready when `/tella/index.md` says so.
 - **`update_workspace_context`:** give the whole area as it should read, with every still-useful fact from the current one;
   never only the change.
 - **`request_strategy`:** include the owner's feedback faithfully. The strategy is done only when it appears under
   `/strategy`.
+- **`request_content_work`:** on Connect, Setter, and CRIS plans (bounded by plan credits; never Free), handles private
+  server-side content work (`action: "start"`, default), standalone Tella imports (`action: "import_tella"`, only when
+  importing without editing yet — to read what was said, read `/tella`), and cancelling running jobs (`action: "cancel"`
+  with `task_id` from `work_status` or `/work/`). Start video edits, shorts, clip discovery, carousels, or text posts
+  from workspace videos (`content:<id>` or title), YouTube URLs, or Tella refs (`tella:<id>` — unimported Tella
+  recordings start importing automatically and park the job until ready). Every started or parked job returns a
+  `task_id`. Upload specific chart/slide images first with `upload` (`action: "image"`) and pass their titles or
+  `content:<id>` refs in `visuals`. To revise a finished video, pass it in `sources` with `from_stage` (`edit`,
+  `research`, `cut`, or `resume`). Nothing is scheduled or published.
+- **`work_status`:** track or wait on any background job, revision, or held import by `ids` (or omit `ids`
+  for active and recent jobs). `work_status` returns structured per-stage progress (`import`, `cut`, `research`,
+  `visual_edit`, `scenes`, `render`), outputs (`content:<id>` with `edited: true/false`), workspace render slot capacity,
+  and a `since` cursor. Pass `detail: "frames"` on a finished or partial video job to inspect its measured quality checks
+  (loudness, lip sync, word check) and inline review contact sheets before deciding whether to revise via
+  `request_content_work` (`from_stage: "edit"` / `"research"` / `"cut"` / `"resume"`). Pass `wait_s` (up to
+  `25` seconds per call) with `since` to block until any watched job changes stage or finishes. Treat `state: "partial"` honestly — the bare cut
+  finished (`edited: false`) while visual editing failed; check `cause` and `stages`, and pass the cut ref to
+  `request_content_work` with `from_stage: "resume"` to retry visual editing without re-cutting. Finished
+  `content:<id>` refs can be watched directly or read via `/assets/transcript.md`.

@@ -11,10 +11,10 @@ to book or buy, is credited to this video.
 
 ## The steps
 
-1. **Bring the video in.** Use `upload_start` and `upload_finish`. If you can't send a file's bytes, ask the owner to add
+1. **Bring the video in.** Use `upload` (`action: "start"` then `action: "finish"`). If you can't send a file's bytes, ask the owner to add
    it in Assets. Wait until it's ready: it's checked and transcribed first.
 2. **Bring the thumbnail in, if the owner has one.** It must be a 16:9 JPEG or PNG under 2 MB; 1280×720 or larger looks best. Use
-   `upload_image` for one under 3 MB, otherwise `upload_start`. Never make one up.
+   `upload` with `action: "image"` for one under 3 MB, otherwise `action: "start"`. Never make one up.
 3. **Read the transcript.** Read `/assets/transcript.md` with the video's exact title. Everything you write comes from it.
 4. **Get the video's link.** Call `prepare_post` with `action: inspect`, `platform: youtube` and the video's exact title.
    It returns `tracking_url`: this video's own link. Never type, shorten or change a link.
@@ -34,11 +34,9 @@ to book or buy, is credited to this video.
 
 ## The description, top to bottom
 
-1. **The link line.** `tracking_url` on the first line, with a few words in front of it: what clicking gets them, in the
-   owner's words (for example `Book a call: <tracking_url>`). If you leave it out, it's added there anyway.
+1. **The link line.** `tracking_url` on the first line, with a few natural, product-aware words in front of it: what clicking gets them, in the owner's words (for example `Book a call: <tracking_url>`). If you leave it out, it's added there anyway.
 2. **The summary:** 2–3 sentences, written by the `youtube-descriptions` guide.
-3. **Anything the owner asked to include:** credits or disclosures, word for word.
-4. **The chapters, last.** Follow the rules in the `youtube-descriptions` guide, taking each time from the transcript's
-   timings. Nothing may come after them.
+3. **The chapters:** for videos longer than about 8 minutes, follow the rules in the `youtube-descriptions` guide, taking each time from the transcript's timings.
+4. **Credits, disclosures, and socials:** anything the owner asked to include, word for word, kept untouched at the bottom.
 
-Never add another link, hashtags, a socials block or "subscribe". At most 5,000 characters in all.
+Never add another link, hashtags, or "subscribe". At most 5,000 characters in all.

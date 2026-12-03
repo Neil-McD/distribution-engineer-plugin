@@ -11,9 +11,8 @@ piece of content earned. Work through its tools, never around them.
 
 ## Read before you write
 
-1. `/workspace.md`: what is in the workspace.
-2. Who the business is for and how the owner sounds: from what the owner has told you. On the Setter and CRIS plans,
-   `/profile/index.md`, `/profile/voice.md` and `/profile/audience.md` hold it too; on Connect there's no business profile.
+1. `/workspace.md`: what is in the workspace, whether an initial profile read is running, and which setup step is next.
+2. Who the business is for and how the owner sounds: `/profile/index.md` (identity, audience, positioning, voice, proof) plus what the owner has told you. On Connect, Setter, and CRIS, you can read and update `/profile/` with `update_workspace_context` so the workspace stays current with what you know.
 3. `/products/index.md`: the one offer the workspace sells. Every piece of content points at it.
 4. `/products/links/index.json`: the tracked links that already exist.
 5. `/audience/funnel.md`: where content sends people, and what doesn't match.
@@ -24,7 +23,7 @@ you start it: `youtube-video-package`, `youtube-descriptions`, `post-captions` o
 ## The rules
 
 - **Links come from Distribution Engineer, never from you.** A link it makes carries the tracking that credits a visit and
-  a sale to the piece that earned it. Never type, shorten or rewrite one. Use `links`, `put_funnel_link` or what a tool
+  a sale to the piece that earned it. Never type, shorten or rewrite one. Use `links`, `youtube_descriptions` (`action: "funnel_link"`), or what a tool
   returns.
 - **Write in the owner's voice.** Their words, their claims, their proof. Don't invent results, numbers or quotes.
 - **One offer.** Don't promote anything the workspace doesn't sell.
@@ -40,21 +39,24 @@ you start it: `youtube-video-package`, `youtube-descriptions`, `post-captions` o
 - Post a long-form YouTube video with its title, description, chapters and thumbnail (`prepare_post`, with skill
   `youtube-video-package`).
 - Rewrite the descriptions of videos already on YouTube (`youtube_descriptions`, with skill `youtube-descriptions`).
-- Put the funnel link on every video (`put_funnel_link`).
+- Put the funnel link on every video (`youtube_descriptions` with `action: "funnel_link"`).
 - Make tracked links and bio lines for each profile (`links`; see `link-placement`).
 - Change the offer, its selling facts, its application form and booking hours (`offer`).
 - Post content: prepare it for each account (`prepare_post`, by its exact title), show the owner, and schedule it on their
   yes (`schedule_post`). See and change what's scheduled (`edit_post`, `schedule_cancel_publish_job`).
 - See what each piece earned: `/assets` for how content performs, `/audience/funnel.md` and `/audience/people` for who
   clicked, booked and bought, and from which piece.
+- Keep the business profile accurate (`update_workspace_context`), record call attendance (`people`), run platform research (`research`), and start, revise, import, check, or cancel private content production (`request_content_work`, `work_status`).
+- **On Setter & CRIS:** direct the autonomous Setter, review and launch personalized campaigns, manage contact lists and notes, resolve duplicate buyers, and inspect production runs in `/work/` (see `using-distribution-engineer-tools` for each tool).
+- **On CRIS:** run web research and build or edit quarterly strategy (see `using-distribution-engineer-tools`).
 
 ## Bringing content in
 
 Content is posted by its exact title once it's in the workspace and ready. Three ways in:
 
 1. **The owner adds it** in Assets. It's titled by its file name.
-2. **You send it**, if you can send a file's bytes to an address (you run commands): `upload_start`, send each part,
-   then `upload_finish`.
-3. **A small image you made** (3 MB at most): `upload_image`, whole, in the call.
+2. **You send it**, if you can send a file's bytes to an address (you run commands): `upload` with `action: "start"`, send each part,
+   then `upload` with `action: "finish"`.
+3. **A small image you made** (3 MB at most): `upload` with `action: "image"`, whole, in the call.
 
 A new upload is checked and transcribed first; read `/assets/sources/materials/index.md` to see when it's ready.

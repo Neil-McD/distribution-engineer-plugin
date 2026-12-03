@@ -6,17 +6,35 @@ description: "A YouTube video's summary and chapters, from its transcript. Use i
 # Write a YouTube description
 
 A description has one job for the business: turn a viewer who cares into a click on the owner's link. Its second job is
-helping the right people find the video in search. You write the two parts that do the second job well. Code owns the rest.
+helping the right people find the video in search. You write the words inside the description outline template; code
+injects the verified tracked link and preserves every other line.
+
+## The description outline template
+
+Code always assembles every description in this exact order:
+
+```text
+<CTA line>: <verified tracked link injected by code>
+
+<Summary (2–3 sentences)>
+
+<Chapters (only for 8+ minute videos)>
+
+<Existing socials, credits, and disclosures kept untouched>
+```
 
 ## What you write, and what you don't
 
-You write exactly two parts:
-1. **The summary:** 2–3 sentences.
-2. **The chapters:** only for videos longer than about 8 minutes.
+You write up to three parts:
+1. **The CTA line (`cta`, optional):** one natural, product-aware line (plain words, up to 140 characters, no URLs) that
+   fits the business's offer(s) and what the video is about — e.g. for a multi-offer site, speak to the product or the
+   specific offer relevant to the video rather than a generic button label. Code places the video's verified tracked link
+   right after it. Pass `keep` or omit to use the business's default label.
+2. **The summary (`summary`):** 2–3 sentences.
+3. **The chapters (`chapters`):** only for videos longer than about 8 minutes.
 
 You never write:
-- **links or addresses.** The owner's tracked link goes on the first line, added by code. A link you write would credit
-  nothing.
+- **links or addresses.** Code always attaches the video's verified tracked link. A URL you write is rejected.
 - **hashtags, tags, a socials block or "subscribe".**
 - **credits or disclosures.** Code keeps the ones already in the description.
 
@@ -58,6 +76,8 @@ YouTube can generate chapters itself.
 - **No chapters needed:** answer `none`.
 
 ## How to answer
+
+When proposing a link or description change to the owner, quote the exact proposed first line (`link_line_after`, including the verified tracked link) right in your message so they can verify it at a glance before approving.
 
 When the task asks for these as fields, answer `summary` with the summary text and `chapters` with the chapter lines, or
 `keep` or `none`. Give a reason for any video you couldn't write: no transcript, or a transcript that doesn't match the

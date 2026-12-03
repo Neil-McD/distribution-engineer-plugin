@@ -7,7 +7,7 @@ builds your offer, form and booking hours, and shows you which post made the mon
 
 ## Install
 
-- **Claude Code:** `/plugin install distribution-engineer --marketplace Neil-McD/distribution-engineer-plugin`
+- **Claude Code:** `/plugin marketplace add Neil-McD/distribution-engineer-plugin`, then `/plugin install distribution-engineer@distribution-engineer`
 - **Codex:** `codex plugin marketplace add Neil-McD/distribution-engineer-plugin`, then pick it under `/plugins`
 - **Claude, ChatGPT, Gemini, Grok, Perplexity and others:** https://www.distribution.engineer/your-ai
 
@@ -22,7 +22,7 @@ Distribution Engineer under Settings, then Connections, then Your AI.
 
 - **Skills:** Distribution Engineer's guides: how to work with it, YouTube videos and descriptions, captions, and where
   tracked links go.
-- **Commands:** ready workflows: rewrite YouTube descriptions, place your links, post a YouTube video, post this, and write
+- **Commands:** ready workflows: get oriented, set up your offer and funnel, rewrite YouTube descriptions, place your links, post a YouTube video, post this, and write
   captions.
 
 Every Distribution Engineer plan includes it. How to connect it and remove it: https://www.distribution.engineer/your-ai. Privacy: https://www.distribution.engineer/privacy.

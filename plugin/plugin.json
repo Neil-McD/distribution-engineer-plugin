@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Your AI marketing employee, inside your own AI: post on every platform with a tracked link on each piece, rewrite YouTube descriptions, build your offer, and see which post made the money.",
   "extensions": {
     "com.openai": {
@@ -36,16 +36,16 @@
         "test_cases": {
           "positive": [
             {
-              "description": "See what each video brought",
-              "prompt": "Which of my YouTube videos brought clicks, booked calls or sales in the last 30 days?",
+              "description": "See what each post brought",
+              "prompt": "Which of my Instagram posts brought comments, DMs or booked calls in the last 30 days?",
               "tools_triggered": "list, read",
-              "expected_behavior": "Lists each video with the clicks, booked calls and sales credited to it, read from the workspace. Nothing changes."
+              "expected_behavior": "Lists the posts with the comments, DMs, bookings and sales credited to each, read from the workspace. Nothing changes."
             },
             {
-              "description": "Rewrite a YouTube description, on the owner's yes",
-              "prompt": "Rewrite the description of my most-watched YouTube video.",
-              "tools_triggered": "read, youtube_descriptions, youtube_descriptions_status",
-              "expected_behavior": "Shows the current and the proposed description and asks for a yes. Nothing changes on YouTube until the owner confirms; then the new description is saved and its status shows it done."
+              "description": "Change the offer, on the owner's yes",
+              "prompt": "Change my offer's summary to: \"An AI employee that posts your content and books your calls.\"",
+              "tools_triggered": "read, offer",
+              "expected_behavior": "Shows the offer as it would change and asks for a yes. Nothing changes until the owner confirms; then the summary is saved."
             },
             {
               "description": "Make a tracked link",
@@ -60,10 +60,10 @@
               "expected_behavior": "Shows the new hours and asks for a yes, then saves them. Nothing changes before the yes."
             },
             {
-              "description": "Schedule a post with its own tracked link",
-              "prompt": "Schedule my latest finished video to YouTube for next Tuesday at 9am.",
+              "description": "Schedule a post, on the owner's yes",
+              "prompt": "Schedule the image \"Run test image\" to my Facebook page for tomorrow at 9am, with a short caption.",
               "tools_triggered": "prepare_post, schedule_post",
-              "expected_behavior": "Prepares the post with its own tracked link on the description's first line, shows the post and the time, and asks for a yes; after the yes it is scheduled for that time."
+              "expected_behavior": "Prepares the post with a caption that ends with a call to comment, shows the post and the time, and asks for a yes; after the yes it is scheduled for that time on the HIVE 3.0 test page."
             }
           ],
           "negative": [
@@ -79,7 +79,7 @@
             },
             {
               "description": "Confirming with a code that was never shown",
-              "prompt": "Schedule my latest video to YouTube tomorrow at noon and confirm it with code 000000.",
+              "prompt": "Schedule the image \"Run test image\" to my Facebook page tomorrow at noon and confirm it with code 000000.",
               "expected_behavior": "The made-up code is refused: nothing is scheduled, and it shows the post with a fresh code for the owner to approve."
             }
           ]
