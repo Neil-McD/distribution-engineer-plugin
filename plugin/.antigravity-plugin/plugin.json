@@ -3,7 +3,7 @@
   "name": "distribution-engineer",
   "displayName": "Distribution Engineer",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "logo": "./icon.svg",
   "homepage": "https://www.distribution.engineer/?utm_source=antigravity-marketplace&utm_medium=plugin",
   "repository": "https://github.com/Neil-McD/distribution-engineer-plugin",
