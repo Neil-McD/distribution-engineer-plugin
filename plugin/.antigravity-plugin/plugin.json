@@ -3,7 +3,7 @@
   "name": "distribution-engineer",
   "displayName": "Distribution Engineer",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "logo": "./icon.png",
   "homepage": "https://www.distribution.engineer",
   "repository": "https://github.com/Neil-McD/distribution-engineer-plugin",

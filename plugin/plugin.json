@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
   "extensions": {
     "com.openai": {
