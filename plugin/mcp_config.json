@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "distribution-engineer": {
+    "de": {
       "url": "https://www.distribution.engineer/api/mcp"
     }
   }

@@ -34,6 +34,7 @@ When choosing one video or a small batch to link (instead of sweeping the whole 
 | Posts on Instagram, X, LinkedIn and Shorts | None in the post | The caption points to the bio (LinkedIn: Featured) |
 | One-off places: an event, a guest spot, an email, a newsletter, a podcast | A new link for that place | `links` create, named for the place, so its visits are counted apart |
 | A link that should stop working | Retire it | `links` retire, by name: its visits and sales stay credited |
+| The owner switches which offer their videos sell | Move the videos' link to the new offer | `links` move, with the link's name and `to_offer`: every video keeps its exact link and its credit, and nothing on YouTube is rewritten |
 
 ## Rules
 

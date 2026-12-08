@@ -16,13 +16,18 @@ to book or buy, is credited to this video.
 2. **Bring the thumbnail in, if the owner has one.** It must be a 16:9 JPEG or PNG under 2 MB; 1280×720 or larger looks best. Use
    `upload` with `action: "image"` for one under 3 MB, otherwise `action: "start"`. Never make one up.
 3. **Read the transcript.** Read `/assets/transcript.md` with the video's exact title. Everything you write comes from it.
-4. **Get the video's link.** Call `prepare_post` with `action: inspect`, `platform: youtube` and the video's exact title.
+4. **Research outliers before proposing packaging** *(skip if the owner already gave you a finished title and thumbnail to use as-is)*:
+   - Orient off the workspace first: read the offer/buyer context and check the owner's own channel baseline and outliers with `research` (`op: "account"`, `platform: "youtube"`, `handle: "mine"`, plus `/assets/watched.md`).
+   - Read `/market` for tracked players, saved high-performing sample posts, and buyer phrasing.
+   - Run live outlier checks with `research` (`op: "search"` on the video's topic, then `op: "account"` on 2–4 strong channels to find `2x+` outliers, and `op: "post"` on the top 1–2 outliers for their opening hook and top comments) and review the returned outlier thumbnail patterns before designing concepts.
+   - Briefly name the 2–4 real outliers you used (creator, title, `Nx` normal, and the winning title/thumbnail pattern) before proposing titles or thumbnail concepts. Research once per video and carry findings forward on follow-up iterations.
+5. **Get the video's link.** Call `prepare_post` with `action: inspect`, `platform: youtube` and the video's exact title.
    It returns `tracking_url`: this video's own link. Never type, shorten or change a link.
-5. **Write the title and description** (below).
-6. **Prepare.** Call `prepare_post` with `action: prepare`, passing the `caption` (the whole description), the `title`,
+6. **Write the title and description** (below).
+7. **Prepare.** Call `prepare_post` with `action: prepare`, passing the `caption` (the whole description), the `title`,
    the `thumbnail` (the image's exact title) and a `proposed_time` with timezone. A refusal says what to fix; fix that line
    and prepare again.
-7. **Schedule on the owner's yes.** Call `schedule_post`. It schedules nothing yet: it returns exactly what will go out,
+8. **Schedule on the owner's yes.** Call `schedule_post`. It schedules nothing yet: it returns exactly what will go out,
    and when, with a code. Show the owner that, and on their yes make the same call again with `confirm` set to the code.
 
 ## The title
