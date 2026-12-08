@@ -1,7 +1,7 @@
 {
   "name": "distribution-engineer",
   "displayName": "Distribution Engineer",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
   "author": {
     "name": "Distribution Engineer",
@@ -16,7 +16,7 @@
     "attribution",
     "tracked links"
   ],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./icon.svg",
   "documentationUrl": "https://www.distribution.engineer/your-ai",
   "supportUrl": "https://www.distribution.engineer/your-ai#support",
   "privacyPolicyUrl": "https://www.distribution.engineer/privacy",
