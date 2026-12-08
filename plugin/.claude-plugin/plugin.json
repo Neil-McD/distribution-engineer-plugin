@@ -1,13 +1,13 @@
 {
   "name": "distribution-engineer",
   "displayName": "Distribution Engineer",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
   "author": {
     "name": "Distribution Engineer",
     "url": "https://www.distribution.engineer"
   },
-  "homepage": "https://www.distribution.engineer",
+  "homepage": "https://www.distribution.engineer/?utm_source=claude-plugins&utm_medium=plugin",
   "license": "MIT",
   "keywords": [
     "marketing",
@@ -17,7 +17,7 @@
     "tracked links"
   ],
   "icon": "./icon.svg",
-  "documentationUrl": "https://www.distribution.engineer/your-ai",
+  "documentationUrl": "https://www.distribution.engineer/your-ai?utm_source=claude-plugins&utm_medium=plugin",
   "supportUrl": "https://www.distribution.engineer/your-ai#support",
   "privacyPolicyUrl": "https://www.distribution.engineer/privacy",
   "termsOfServiceUrl": "https://www.distribution.engineer/terms"

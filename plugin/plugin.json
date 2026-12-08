@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
   "extensions": {
     "com.openai": {
@@ -19,7 +19,7 @@
           "Edit your offer and booking hours",
           "See which post brought each sale"
         ],
-        "websiteURL": "https://www.distribution.engineer",
+        "websiteURL": "https://www.distribution.engineer/?utm_source=codex&utm_medium=plugin",
         "supportURL": "https://www.distribution.engineer/your-ai",
         "privacyPolicyURL": "https://www.distribution.engineer/privacy",
         "termsOfServiceURL": "https://www.distribution.engineer/terms",

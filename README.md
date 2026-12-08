@@ -10,7 +10,7 @@ builds your offer, form and booking hours, and shows you which post made the mon
 - **Claude Code:** `/plugin marketplace add Neil-McD/distribution-engineer-plugin`, then `/plugin install distribution-engineer@distribution-engineer`
 - **Codex:** `codex plugin marketplace add Neil-McD/distribution-engineer-plugin`, then pick it under `/plugins`
 - **Antigravity:** add `https://www.distribution.engineer/api/mcp` as an MCP server, and sign in when it opens your browser
-- **Claude, ChatGPT, Gemini, Grok, Perplexity and others:** https://www.distribution.engineer/your-ai
+- **Claude, ChatGPT, Gemini, Grok, Perplexity and others:** https://www.distribution.engineer/your-ai?utm_source=plugin-readme&utm_medium=plugin
 
 ## What it connects to
 
