@@ -1,7 +1,7 @@
 # Distribution Engineer
 
 Your AI marketing employee, inside your own AI. Claude Code, Codex, Antigravity, ChatGPT or any AI that takes plugins works in your
-Distribution Engineer workspace: it posts your videos and posts on every platform with a tracked link on each one,
+Distribution Engineer workspace: it schedules your videos and posts to your connected YouTube, Instagram, X, LinkedIn and Facebook accounts with a tracked link on each one,
 rewrites your YouTube descriptions in a format that earns clicks, puts your funnel link on your videos and profiles,
 builds your offer, form and booking hours, and shows you which post made the money.
 
@@ -15,16 +15,20 @@ builds your offer, form and booking hours, and shows you which post made the mon
 ## What it connects to
 
 One remote MCP server, `https://www.distribution.engineer/api/mcp`. You sign in with your Distribution Engineer account (OAuth); the plugin holds no
-keys or tokens, and nothing runs on your computer. Every change that goes outside Distribution Engineer (a post, a new
-description, a link) first shows you exactly what will change, and runs only on your yes. You can remove the connection in
-Distribution Engineer under Settings, then Connections, then Your AI.
+keys or tokens and executes no local code (optional browser workflows, such as setting up a YouTube A/B split test in
+YouTube Studio, run only when you ask in your own browser). Outward changes initiated through your AI (posts, YouTube
+description updates, messages, offers, and booking settings) first show you an exact preview and run only on your yes;
+private workspace actions like creating a tracked link run directly, and any automated setter or campaign follow-up runs
+only if you enable it separately. You can remove the connection in Distribution Engineer under Settings, then Connections,
+then Your AI.
 
 ## What's inside
 
 - **Skills:** Distribution Engineer's guides: how to work with it, YouTube videos and descriptions, captions, and where
   tracked links go.
 - **Commands:** ready workflows: get oriented, set up your offer and funnel, rewrite YouTube descriptions, place your links,
-  post a YouTube video, edit a long video, post this, and write captions. Antigravity loads each one as a skill.
+  post a YouTube video, split test a YouTube video, edit a long video, post this, and write captions. Antigravity loads each one as a skill.
 
-Every Distribution Engineer plan includes it. How to connect it and remove it: https://www.distribution.engineer/your-ai. Privacy: https://www.distribution.engineer/privacy.
+Available to workspace owners and authorized workspace admins, with capabilities scoped to your workspace plan and connected
+accounts. How to connect it and remove it: https://www.distribution.engineer/your-ai. Privacy: https://www.distribution.engineer/privacy.
 Terms: https://www.distribution.engineer/terms. Support: support@distribution.engineer.

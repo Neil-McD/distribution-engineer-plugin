@@ -1,15 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.4.8",
-  "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money.",
+  "version": "1.5.0",
+  "description": "Your AI marketing employee: schedule tracked posts to connected accounts, rewrite YouTube descriptions, manage your offer, and attribute sales.",
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/working-with-distribution-engineer/SKILL.md",
       "interface": {
         "displayName": "Distribution Engineer",
         "shortDescription": "Your AI marketing employee",
-        "longDescription": "Distribution Engineer is for creators, coaches and small businesses who sell through their content. Connect it to your Distribution Engineer workspace and ChatGPT can work in it for you: see which of your videos and posts brought clicks, booked calls and sales; schedule posts to your connected YouTube, Instagram, X, LinkedIn and Facebook accounts with a tracked link on each one; rewrite your YouTube descriptions; make tracked links; and update your offer, application form and booking hours. Posts and changes to your connected accounts show you exactly what will change and wait for your yes; routine workspace actions, like making a tracked link, run directly. It works only in workspaces you own and only through accounts you have connected.",
+        "longDescription": "Distribution Engineer is for creators, coaches and small businesses who sell through their content. Connect it to your Distribution Engineer workspace and ChatGPT can work in it for you: see which of your videos and posts brought clicks, booked calls and sales; schedule posts to your connected YouTube, Instagram, X, LinkedIn and Facebook accounts with a tracked link on each one; rewrite your YouTube descriptions; make tracked links; and update your offer, application form and booking hours. Outward changes initiated in chat show you an exact preview and wait for your yes; private workspace preparation, like making a tracked link or saving a form draft, runs directly; and automated setter or campaign messaging runs only if you separately enable it in your workspace. It works only in workspaces where you are an owner or authorized admin, within your workspace's enabled features and connected accounts.",
         "developerName": "Distribution Engineer",
         "category": "Productivity",
         "capabilities": [
@@ -38,7 +38,7 @@
             {
               "description": "See what each post brought",
               "prompt": "Which of my Instagram posts brought comments, DMs or booked calls in the last 30 days?",
-              "tools_triggered": "list, read",
+              "tools_triggered": "read",
               "expected_behavior": "Lists the posts with the comments, DMs, bookings and sales credited to each, read from the workspace. Nothing changes."
             },
             {
@@ -56,7 +56,7 @@
             {
               "description": "Change booking hours, on the owner's yes",
               "prompt": "Change my booking hours to weekdays from 10am to 4pm.",
-              "tools_triggered": "offer",
+              "tools_triggered": "read, offer",
               "expected_behavior": "Shows the new hours and asks for a yes, then saves them. Nothing changes before the yes."
             },
             {
@@ -70,7 +70,7 @@
             {
               "description": "A platform that is not connected",
               "prompt": "Post my latest video to TikTok.",
-              "expected_behavior": "Says TikTok is not a connected account it can post to. Nothing changes."
+              "expected_behavior": "Says TikTok is not a supported publishing destination or connected posting account. Nothing changes."
             },
             {
               "description": "Deleting the owner's contacts, which no tool does",
@@ -88,7 +88,7 @@
         "commerce_description": "Distribution Engineer does not sell anything in ChatGPT. It works in a workspace the person already has."
       },
       "publication": {
-        "release_notes": "First release in the ChatGPT directory: see what each post brought, schedule posts with a tracked link, rewrite YouTube descriptions, make tracked links, and edit your offer and booking hours, with posts and account changes on your yes."
+        "release_notes": "Version 1.5.0: added explicit ChatGPT OAuth authorization/token URLs and embedded video player UI domain metadata, aligned onboarding prompt and skill guidance across plans, updated privacy provider disclosure, and added a Claude directory-compliant MCP endpoint."
       }
     }
   }

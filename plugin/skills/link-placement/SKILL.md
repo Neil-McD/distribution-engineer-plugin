@@ -23,7 +23,7 @@ When choosing one video or a small batch to link (instead of sweeping the whole 
 - Every line shows its canonical link state: `[tracked]`, `[updating now]`, `[Short]`, `[old funnel link]`, `[needs link; sends to ...]`, or `[no link]`.
 - **Never pick** a video already marked `[tracked]`, `[updating now]`, or `[Short]` unless the owner explicitly asks to reword an existing tracked CTA (`update_existing_cta: true`).
 - **Prioritize buyer intent + live traffic:** pick long-form videos with active views whose topic attracts buyers of the current offer — especially ones still sending viewers to an old offer (e.g. `[needs link; sends to skool.com]`).
-- Pass your chosen video(s) explicitly in `youtube_descriptions` (`action: "funnel_link"`, `videos: [{ video: "https://youtu.be/...", cta: "..." }]`) with a concise, natural CTA tailored to that video's topic and the current offer.
+- Pass your chosen video(s) explicitly in `youtube_descriptions` (`action: "funnel_link"`, `videos: [{ video: "<video url or id>", cta: "..." }]`) with a concise, natural CTA tailored to that video's topic and the current offer.
 
 ## Where each link goes
 

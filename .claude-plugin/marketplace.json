@@ -11,7 +11,7 @@
     {
       "name": "distribution-engineer",
       "source": "./plugin",
-      "description": "Your AI marketing employee: post everywhere with a tracked link, rewrite YouTube descriptions, build your offer, and see which post made the money."
+      "description": "Your AI marketing employee: schedule tracked posts to connected accounts, rewrite YouTube descriptions, manage your offer, and attribute sales."
     }
   ]
 }
