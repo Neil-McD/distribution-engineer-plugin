@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Your AI marketing employee: schedule tracked posts to connected accounts, rewrite YouTube descriptions, manage your offer, and attribute sales.",
   "extensions": {
     "com.openai": {
@@ -27,9 +27,9 @@
         "composerIcon": "./icon.svg",
         "brandColor": "#2447f9",
         "defaultPrompt": [
-          "Which of my videos brought in sales this month?",
-          "Rewrite the description of my most-watched video.",
-          "Make me a tracked link for my podcast guest spot."
+          "Which of my posts brought in clicks, leads, or sales this month?",
+          "Make me a tracked link for my podcast guest spot.",
+          "Review my offer and show me what I can improve."
         ]
       },
       "review": {
@@ -43,7 +43,7 @@
             },
             {
               "description": "Change the offer, on the owner's yes",
-              "prompt": "Change my offer's summary to: \"An AI employee that posts your content and books your calls.\"",
+              "prompt": "Change my offer's summary to: \"An AI marketing employee that turns your content into tracked leads and sales.\"",
               "tools_triggered": "read, offer",
               "expected_behavior": "Shows the offer as it would change and asks for a yes. Nothing changes until the owner confirms; then the summary is saved."
             },
@@ -55,7 +55,7 @@
             },
             {
               "description": "Change booking hours, on the owner's yes",
-              "prompt": "Change my booking hours to weekdays from 10am to 4pm.",
+              "prompt": "Change my booking hours to Monday through Thursday from 9am to 3pm.",
               "tools_triggered": "read, offer",
               "expected_behavior": "Shows the new hours and asks for a yes, then saves them. Nothing changes before the yes."
             },
@@ -88,7 +88,7 @@
         "commerce_description": "Distribution Engineer does not sell anything in ChatGPT. It works in a workspace the person already has."
       },
       "publication": {
-        "release_notes": "Version 1.5.0: added explicit ChatGPT OAuth authorization/token URLs and embedded video player UI domain metadata, aligned onboarding prompt and skill guidance across plans, updated privacy provider disclosure, and added a Claude directory-compliant MCP endpoint."
+        "release_notes": "Version 1.5.1: refreshed OpenAI reviewer test cases and starter prompts for clean demo repeatability, added explicit ChatGPT OAuth authorization/token URLs and embedded video player domain metadata, aligned onboarding guides across plans, and updated privacy provider disclosures."
       }
     }
   }
