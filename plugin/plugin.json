@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "distribution-engineer",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Your AI marketing employee: schedule tracked posts to connected accounts, rewrite YouTube descriptions, manage your offer, and attribute sales.",
   "extensions": {
     "com.openai": {
@@ -88,7 +88,7 @@
         "commerce_description": "Distribution Engineer does not sell anything in ChatGPT. It works in a workspace the person already has."
       },
       "publication": {
-        "release_notes": "Version 1.5.1: refreshed OpenAI reviewer test cases and starter prompts for clean demo repeatability, added explicit ChatGPT OAuth authorization/token URLs and embedded video player domain metadata, aligned onboarding guides across plans, and updated privacy provider disclosures."
+        "release_notes": "Version 1.5.2: route the Claude directory plugin manifest (.mcp.json) to the dedicated /api/mcp/directory endpoint and remove AI image-generation and owner-likeness references from packaged plugin skills."
       }
     }
   }

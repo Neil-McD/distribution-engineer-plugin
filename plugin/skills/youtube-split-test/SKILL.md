@@ -55,5 +55,7 @@ the video is already posted correctly as option 1.
 - **One video.** Do this for the video you were asked about and no other.
 - **Later, the result.** YouTube shows the winner in Studio when the test ends, in up to two weeks. When the owner asks,
   open the same page and read them the result. Then record that the test is over (`prepare_post`, `action: "split_test"`,
-  `test_set_up: false`): until that is recorded, Distribution Engineer keeps the video's title and thumbnail as they are,
-  because changing either stops a test.
+  `test_set_up: false`, with `test_outcome` set to `winner`, `inconclusive`, `removed`, or `unknown`, `winning_option` set
+  to `1`, `2`, or `3` when a winner was chosen, and a short `outcome_note` of what Studio reported): until that is recorded,
+  Distribution Engineer keeps the video's title and thumbnail as they are, because changing either stops a test, and saving
+  the result lets future packaging reuse what won.

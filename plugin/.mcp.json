@@ -2,7 +2,7 @@
   "mcpServers": {
     "distribution-engineer": {
       "type": "http",
-      "url": "https://www.distribution.engineer/api/mcp"
+      "url": "https://www.distribution.engineer/api/mcp/directory"
     }
   }
 }

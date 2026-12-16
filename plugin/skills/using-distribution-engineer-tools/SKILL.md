@@ -34,8 +34,6 @@ owner why, in the tool's words.
   - An image Instagram would crop is refused by name: ask the owner what to do.
   - A long-form video's title and thumbnail: see `youtube-video-package`.
   - Captions: see `post-captions`.
-- **`generate_images`:** pictures for a post or a thumbnail, when the owner asks for them. Plan a thumbnail first with
-  `youtube-video-package`, show what comes back, and remake only the one they pick: each picture spends credits.
 - **`schedule_post`:** only when the owner asks to schedule, for a post they've seen prepared. Pick a time only when they ask
   you to choose.
 - **`edit_post`:** only when the owner asks. A new caption follows the same rules as preparing, and is shown to them first.
@@ -44,6 +42,7 @@ owner why, in the tool's words.
 
 ## YouTube
 
+- **`update_youtube_package`:** applies a saved title, description, or 16:9 custom thumbnail (prepared with `prepare_post`) to an existing live YouTube video by its exact workspace title or `content:<id>` handle. Show the confirmation preview to the owner and run again with `confirm` on their yes. To view a workspace image inline first, read `/assets/image.md` with `query` set to its title or `content:<id>` handle.
 - **`youtube_descriptions`:** only when the owner asks or agrees. A draft can also carry a new `title` for the live video, only when the owner asked for one; with `summary` and `chapters` set to `keep`, only the title changes. The preview shows the old and new title.
   - Write each draft with `youtube-descriptions`, from the video's transcript; read it with `start_ms` and `end_ms` for the
     times chapters need.
@@ -109,7 +108,7 @@ owner why, in the tool's words.
   - `action: "start"` returns signed part URLs for larger files/video, then `action: "finish"` completes the upload from each part's ETag.
   - A workspace may have 4 uploads in progress at once: unfinished, or still being checked and transcribed. Finish what you start; use `action: "discard"` on an upload you won't finish so it stops holding a place.
   - Keep a file's `request_id` the same only when retrying that same file; a different file needs a new one.
-  - A video of 2 minutes or less is a Short on YouTube: it carries no clickable link, title or thumbnail of its own.
+  - On YouTube, a vertical or square video of 3 minutes or less is a Short (no clickable description link). A horizontal (16:9) video is always a regular YouTube video regardless of length, with its own title, thumbnail, and tracked link.
 
 ## Content and the profile
 
@@ -136,3 +135,5 @@ owner why, in the tool's words.
   finished (`edited: false`) while visual editing failed; check `cause` and `stages`, and pass the cut ref to
   `request_content_work` with `from_stage: "resume"` to retry visual editing without re-cutting. Finished
   `content:<id>` refs can be watched directly or read via `/assets/transcript.md`.
+- **`link_recording`:** link (`action: "link"`, with `youtube_video` and `recording: "content:<id>"`) or unlink (`action: "unlink"`) a manually uploaded public YouTube video to its original source recording (a Tella import, Studio recording, or direct upload) so clips, written posts, and usage tracking stay unified under one recording without re-downloading YouTube video files.
+- **`report_problem`:** when something on Distribution Engineer's side fails or breaks (an import, render, publish job, or tool error), call `report_problem` with a short factual summary and area. If an open issue already exists in the workspace, it attaches the report and returns its current status instead of opening a duplicate.

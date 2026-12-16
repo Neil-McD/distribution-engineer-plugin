@@ -14,7 +14,7 @@ builds your offer, form and booking hours, and shows you which post made the mon
 
 ## What it connects to
 
-One remote MCP server, `https://www.distribution.engineer/api/mcp`. You sign in with your Distribution Engineer account (OAuth); the plugin holds no
+One remote MCP server, `https://www.distribution.engineer/api/mcp` (or `https://www.distribution.engineer/api/mcp/directory` in Claude's plugin directory). You sign in with your Distribution Engineer account (OAuth); the plugin holds no
 keys or tokens and executes no local code (optional browser workflows, such as setting up a YouTube A/B split test in
 YouTube Studio, run only when you ask in your own browser). Outward changes initiated through your AI (posts, YouTube
 description updates, messages, offers, and booking settings) first show you an exact preview and run only on your yes;
