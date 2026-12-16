@@ -119,9 +119,8 @@ owner why, in the tool's words.
   never only the change.
 - **`request_strategy`:** include the owner's feedback faithfully. The strategy is done only when it appears under
   `/strategy`.
-- **`request_content_work`:** private server-side content production (`action: "start"`, CRIS plan only, bounded by plan credits), standalone Tella imports (`action: "import_tella"`, Connect, Setter, and CRIS — only when importing without editing yet; to read what was said, read `/tella`), and cancelling running jobs (`action: "cancel"`, Connect, Setter, and CRIS, with `task_id` from `work_status` or `/work/`). Start video edits, shorts, clip discovery, carousels, or text posts
-  from workspace videos (`content:<id>` or title), YouTube URLs, or Tella refs (`tella:<id>` — unimported Tella
-  recordings start importing automatically and park the job until ready). Every started or parked job returns a
+- **`request_content_work`:** private server-side content production (`action: "start"`, CRIS plan only, bounded by plan credits) and cancelling running jobs (`action: "cancel"`, Connect, Setter, and CRIS, with `task_id` from `work_status` or `/work/`). Start video edits, shorts, clip discovery, carousels, or text posts
+  from workspace videos (`content:<id>` or title) or YouTube URLs. Every started or parked job returns a
   `task_id`. Upload specific chart/slide images first with `upload` (`action: "image"`) and pass their titles or
   `content:<id>` refs in `visuals`. To revise a finished video, pass it in `sources` with `from_stage` (`edit`,
   `research`, `cut`, or `resume`). Nothing is scheduled or published.
@@ -135,5 +134,5 @@ owner why, in the tool's words.
   finished (`edited: false`) while visual editing failed; check `cause` and `stages`, and pass the cut ref to
   `request_content_work` with `from_stage: "resume"` to retry visual editing without re-cutting. Finished
   `content:<id>` refs can be watched directly or read via `/assets/transcript.md`.
-- **`link_recording`:** link (`action: "link"`, with `youtube_video` and `recording: "content:<id>"`) or unlink (`action: "unlink"`) a manually uploaded public YouTube video to its original source recording (a Tella import, Studio recording, or direct upload) so clips, written posts, and usage tracking stay unified under one recording without re-downloading YouTube video files.
+- **`link_recording`:** link (`action: "link"`, with `youtube_video` and `recording: "content:<id>"`) or unlink (`action: "unlink"`) a manually uploaded public YouTube video to its original source recording (a Studio recording or direct upload) so clips, written posts, and usage tracking stay unified under one recording without re-fetching YouTube video files.
 - **`report_problem`:** when something on Distribution Engineer's side fails or breaks (an import, render, publish job, or tool error), call `report_problem` with a short factual summary and area. If an open issue already exists in the workspace, it attaches the report and returns its current status instead of opening a duplicate.

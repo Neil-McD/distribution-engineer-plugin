@@ -5,17 +5,14 @@ Distribution Engineer workspace: it schedules your videos and posts to your conn
 rewrites your YouTube descriptions in a format that earns clicks, puts your funnel link on your videos and profiles,
 builds your offer, form and booking hours, and shows you which post made the money.
 
-## Install
+## Getting started
 
-- **Claude Code:** `/plugin marketplace add Neil-McD/distribution-engineer-plugin`, then `/plugin install distribution-engineer@distribution-engineer`
-- **Codex:** `codex plugin marketplace add Neil-McD/distribution-engineer-plugin`, then pick it under `/plugins`
-- **Antigravity:** add `https://www.distribution.engineer/api/mcp` as an MCP server, and sign in when it opens your browser
-- **Claude, ChatGPT, Gemini, Grok, Perplexity and others:** https://www.distribution.engineer/your-ai?utm_source=plugin-readme&utm_medium=plugin
+Connect Distribution Engineer in Claude, Codex, Antigravity, ChatGPT, Gemini, Grok, Perplexity, or any AI that supports remote MCP servers: https://www.distribution.engineer/your-ai?utm_source=plugin-readme&utm_medium=plugin.
 
 ## What it connects to
 
-One remote MCP server, `https://www.distribution.engineer/api/mcp` (or `https://www.distribution.engineer/api/mcp/directory` in Claude's plugin directory). You sign in with your Distribution Engineer account (OAuth); the plugin holds no
-keys or tokens and executes no local code (optional browser workflows, such as setting up a YouTube A/B split test in
+One remote MCP server, `https://www.distribution.engineer/api/mcp` (or `https://www.distribution.engineer/api/mcp/directory` in Claude's plugin directory). You sign in with your Distribution Engineer account (OAuth); the plugin stores no
+local secrets and runs no local code (optional browser workflows, such as setting up a YouTube A/B split test in
 YouTube Studio, run only when you ask in your own browser). Outward changes initiated through your AI (posts, YouTube
 description updates, messages, offers, and booking settings) first show you an exact preview and run only on your yes;
 private workspace actions like creating a tracked link run directly, and any automated setter or campaign follow-up runs

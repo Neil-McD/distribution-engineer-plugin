@@ -13,4 +13,4 @@ Get oriented in my Distribution Engineer workspace.
 4. If I have an active offer and connected profiles with missing bio links, call links (action "bio") right away to generate each profile's tracked bio link and give me one short ready-to-paste bio line per profile in my voice; if YouTube videos lack tracked links, offer to add them one video first with youtube_descriptions (action "funnel_link") on my yes.
 5. Ask at most ONE simple question at a time only when my answer changes what happens next. Save my answers, skips, or "later" choices with save_setup_answers, then reread /setup.md. Prepare the most useful first action you can, and never post, send, or change anything live without my yes.
 
-If the owner named a workspace ($ARGUMENTS), use that one.
+If the owner named a workspace, use that one.

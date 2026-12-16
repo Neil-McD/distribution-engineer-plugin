@@ -20,7 +20,7 @@ the video is already posted correctly as option 1.
    differs from option 1's), what is being tested (`test`: the title, the thumbnail, or both), and `studio_url`.
    - If it says the video is not on YouTube yet, stop and tell the owner: it goes up when it is scheduled. Come back then.
    - If it says no options are saved, there is nothing to test. Tell the owner.
-2. **Save the thumbnail files.** Download each `thumbnail_file` to the computer now, named for its option (2, 3). The
+2. **Save the thumbnail files.** Save each `thumbnail_file` locally now, named for its option (2, 3). The
    links last a few minutes; if one has expired, ask for the test again to get fresh ones. Never paste these links
    anywhere else.
 3. **Open the video in YouTube Studio** at `studio_url`. If Studio asks you to sign in or to verify, stop and ask the

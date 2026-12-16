@@ -7,4 +7,4 @@ First read the skills working-with-distribution-engineer and using-distribution-
 
 Rewrite the YouTube descriptions for my latest videos. Read each video and its transcript, write the drafts with the youtube-descriptions guide, propose them with youtube_descriptions on one video first, show me exactly what changes, and wait for my yes before the rest.
 
-If the owner named which ones ($ARGUMENTS), do it for those instead.
+If the owner named specific items, do it for those instead.
